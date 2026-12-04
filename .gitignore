@@ -27,3 +27,33 @@ mcp-publisher*
 # Local notes for AI coding sessions: keep out of the repo
 CLAUDE.md
 .claude/
+
+# Editors and OS clutter
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python tooling and local envs
+.tox/
+.nox/
+.cache/
+.coverage.*
+coverage.xml
+.dmypy.json
+pip-wheel-metadata/
+.python-version
+.env.*
+!.env.example
+
+# Logs, scratch and local data
+*.log
+*.tmp
+.tabula/
+*.pem
+!tests/**/*.pem
+*.db-wal
+*.db-shm
