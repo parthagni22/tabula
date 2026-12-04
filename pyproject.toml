@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tabula-memory"
+dynamic = ["version"]
+description = "Tabula: governed memory for AI agents. MCP server + CLI that never stores personal data in clear text and proves it forgot a person, including everything inferred from them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "parthagni22" }]
+keywords = [
+    "mcp", "mcp-server", "model-context-protocol", "llm", "agents", "agent-memory", "memory",
+    "privacy", "pii", "redaction", "right-to-erasure", "crypto-shredding", "machine-unlearning",
+    "gdpr", "dpdp", "india", "audit", "compliance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = ["gupt-mcp>=0.1", "mcp>=2.3,<3", "cryptography>=42"]
+
+[project.optional-dependencies]
+# Statistical NER for bare names in free text (via Gupt).
+# After installing: python -m spacy download en_core_web_sm
+ner = ["gupt-mcp[ner]>=0.1"]
+dev = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+tabula = "tabula.cli:main"
+tabula-mcp = "tabula.server:main"
+tabula-memory = "tabula.server:main"   # so `uvx tabula-memory` starts the server
+
+[project.urls]
+Homepage = "https://github.com/parthagni22/tabula"
+Repository = "https://github.com/parthagni22/tabula"
+Issues = "https://github.com/parthagni22/tabula/issues"
+
+[tool.hatch.version]
+path = "src/tabula/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tabula"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/tabula", "tests", "README.md", "LICENSE", "CHANGELOG.md", "SECURITY.md", "docs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["tabula"]
+ignore_missing_imports = true

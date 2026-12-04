@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.parthagni22/tabula",
+  "description": "Governed agent memory: no personal data in clear text, provable erasure with signed receipts.",
+  "repository": {
+    "url": "https://github.com/parthagni22/tabula",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "tabula-memory",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TABULA_ROOT_KEY",
+          "description": "Base64 32-byte root key (from `tabula init`). Without it a dev key file is created in the data dir",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "TABULA_DATA_DIR",
+          "description": "Where memory.db and vault.db live (default ~/.tabula)",
+          "isRequired": false
+        },
+        {
+          "name": "TABULA_ALLOW_FORGET",
+          "description": "Set to 1 to enable the forget tool",
+          "isRequired": false
+        },
+        {
+          "name": "TABULA_ALLOW_RESTORE",
+          "description": "Set to 1 to enable the restore tool (reveals original values)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

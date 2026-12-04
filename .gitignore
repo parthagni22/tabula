@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.env
+
+# Tabula data and key material: never commit
+*.db
+*.db-journal
+root.key
+signing.key
+audit.jsonl
+
+# MCP registry publisher binary and login tokens
+mcp-publisher*
+.mcpregistry_*
+
+# Local notes for AI coding sessions: keep out of the repo
+CLAUDE.md
+.claude/
